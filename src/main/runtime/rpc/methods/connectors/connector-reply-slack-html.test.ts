@@ -2,21 +2,21 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { ConnectorReplyBody } from '../../main/connector-cloud/connector-replies'
-import { slackReplyBody } from '../../main/connector-cloud/connector-slack-text'
-import type { StructuredAgentSessionHost } from '../../main/native-chat/agent-session-wire/host/structured-agent-session-host'
-import { setStructuredAgentSessionHost } from '../../main/native-chat/agent-session-wire/host/structured-agent-session-registry'
-import type { OrcaRuntimeService } from '../../main/runtime/orca-runtime'
-import { RpcDispatcher } from '../../main/runtime/rpc/dispatcher'
-import { CONNECTOR_METHODS } from '../../main/runtime/rpc/methods/connectors/connector'
-import type { ConnectorActionArgs } from '../../shared/connector-action-contract'
+import { dispatch, type HandlerContext } from '../../../../../cli/dispatch/dispatch'
+import { RuntimeClientError } from '../../../../../cli/runtime/connection/types'
+import type { ConnectorActionArgs } from '../../../../../shared/connector-action-contract'
 import {
   CONNECTOR_REPLY_HTML_PAGE_AS_FILE,
   ConnectorAct,
   ConnectorReply
-} from '../../shared/rpc-contract/connectors/connector-params'
-import { dispatch, type HandlerContext } from '../dispatch/dispatch'
-import { RuntimeClientError } from '../runtime/connection/types'
+} from '../../../../../shared/rpc-contract/connectors/connector-params'
+import type { ConnectorReplyBody } from '../../../../connector-cloud/connector-replies'
+import { slackReplyBody } from '../../../../connector-cloud/connector-slack-text'
+import type { StructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
+import { setStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
+import type { OrcaRuntimeService } from '../../../orca-runtime'
+import { RpcDispatcher } from '../../dispatcher'
+import { CONNECTOR_METHODS } from './connector'
 
 const SESSION = '55555555-5555-4555-8555-555555555555'
 const PRIVATE_PATH = ['', 'Users', 'example', 'project', 'file.ts'].join('/')
